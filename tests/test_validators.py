@@ -138,7 +138,7 @@ class TestStellarClientSendPayment:
 
         client = StellarClient()
         response = client.send_payment(
-            "SCTEST1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890AB",
+            "SACFBIKSA5AFZFVJGQFLJXEQ5Z7VM3CAHCHZDA5F4I5GJDXM7TKXQP74",  # Valid testnet secret
             "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
             10.0
         )
@@ -161,7 +161,7 @@ class TestStellarClientSendPayment:
 
         with pytest.raises(PaymentError) as exc_info:
             client.send_payment(
-                "SCTEST1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890AB",
+                "SACFBIKSA5AFZFVJGQFLJXEQ5Z7VM3CAHCHZDA5F4I5GJDXM7TKXQP74",  # Valid testnet secret
                 "GDOESNOTEXIST1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ12",
                 10.0
             )
@@ -187,7 +187,7 @@ class TestStellarClientSendPayment:
 
         # This should NOT raise ValueError from Payment() constructor
         response = client.send_payment(
-            "SCTEST1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890AB",
+            "SACFBIKSA5AFZFVJGQFLJXEQ5Z7VM3CAHCHZDA5F4I5GJDXM7TKXQP74",  # Valid testnet secret
             "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
             0.1 + 0.2  # Produces '0.30000000000000004' as str(float)
         )
@@ -213,7 +213,7 @@ class TestStellarClientSendPayment:
 
         # Send with memo
         response = client.send_payment(
-            "SCTEST1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890AB",
+            "SACFBIKSA5AFZFVJGQFLJXEQ5Z7VM3CAHCHZDA5F4I5GJDXM7TKXQP74",  # Valid testnet secret
             "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
             5.0,
             memo="test-memo-12345"
@@ -367,7 +367,7 @@ class TestStellarClientMultiSig:
 
         client = StellarClient()
         response = client.add_signer(
-            "SCTEST1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890AB",
+            "SACFBIKSA5AFZFVJGQFLJXEQ5Z7VM3CAHCHZDA5F4I5GJDXM7TKXQP74",  # Valid testnet secret
             "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
             weight=1
         )
@@ -385,7 +385,7 @@ class TestStellarClientMultiSig:
 
         with pytest.raises(PaymentError) as exc_info:
             client.add_signer(
-                "SCTEST1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890AB",
+                "SACFBIKSA5AFZFVJGQFLJXEQ5Z7VM3CAHCHZDA5F4I5GJDXM7TKXQP74",  # Valid testnet secret
                 "GSIGNER123",
                 weight=1
             )

@@ -1,5 +1,5 @@
 """Stellar blockchain client for payment operations."""
-from stellar_sdk import Server, Keypair, TransactionBuilder, Asset, Transaction
+from stellar_sdk import Server, Keypair, TransactionBuilder, Asset, Transaction, Signer
 from stellar_sdk.operation import Payment, SetOptions
 from stellar_sdk.exceptions import NotFoundError, BadRequestError
 from typing import Dict, Any, Optional, List
@@ -256,7 +256,7 @@ class StellarClient:
                 )
                 .append_operation(
                     SetOptions(
-                        signer={"ed25519_public_key": signer_public_key, "weight": weight}
+                        signer=Signer.ed25519_public_key(signer_public_key, weight)
                     )
                 )
                 .set_timeout(30)

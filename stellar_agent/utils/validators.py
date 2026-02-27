@@ -89,7 +89,12 @@ def format_stellar_amount(amount: float) -> str:
     # Quantize to 7 decimal places (Stellar's maximum precision)
     quantized = d.quantize(Decimal('0.0000001'))
 
-    # Normalize to remove trailing zeros
-    normalized = quantized.normalize()
+    # Format with fixed-point notation to avoid scientific notation
+    # Use Python's format() with 'f' to force fixed-point
+    result = format(quantized, 'f')
 
-    return str(normalized)
+    # Remove trailing zeros after decimal point
+    if '.' in result:
+        result = result.rstrip('0').rstrip('.')
+
+    return result
