@@ -11,9 +11,16 @@ We welcome meaningful contributions that improve the project's functionality, do
 ## Features
 
 - 🚀 Simple interactive CLI for sending Stellar payments
-- ✅ Input validation for addresses and amounts
+- ✅ Input validation for addresses and amounts (Ed25519 cryptographic validation)
 - 🔒 Environment-based configuration for security
 - 🧪 Testnet support out of the box
+- 💰 Balance checking for any Stellar account
+- 📜 Transaction history viewer
+- 📝 Memo support for exchange deposits
+- 🔐 Multi-signature transaction support
+- ⚡ Comprehensive error handling with user-friendly messages
+- ✨ Precise amount formatting (Decimal-based, no float precision issues)
+- 🧪 Extensive test suite with 24 tests covering all features
 
 ## Installation
 
@@ -58,14 +65,58 @@ pip install -e .
 stellar-agent
 ```
 
-Follow the prompts to send payments:
+Follow the prompts to use the interactive menu:
 ```
 --- Stellar Agent ---
-Enter destination public key (or type 'exit' to quit): GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H
+Options:
+  1. Send Payment
+  2. Check Balance
+  3. View Transaction History
+  4. Exit
+
+Select an option (1-4): 1
+Enter destination public key: GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H
 Enter amount to send (in XLM): 10
+Enter memo (optional, max 28 chars, press Enter to skip):
 Sending 10 XLM to GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H...
 ✅ Transaction Successful!
 Transaction Hash: abc123...
+```
+
+### Check Balance
+```python
+from stellar_agent.client import StellarClient
+
+client = StellarClient()
+balances = client.get_balance("GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H")
+print(f"XLM Balance: {balances['native']}")
+```
+
+### View Transaction History
+```python
+from stellar_agent.client import StellarClient
+
+client = StellarClient()
+transactions = client.get_transaction_history(
+    "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
+    limit=10
+)
+for tx in transactions:
+    print(f"Hash: {tx['hash']}, Date: {tx['created_at']}")
+```
+
+### Multi-Signature Support
+```python
+from stellar_agent.client import StellarClient
+
+client = StellarClient()
+
+# Add a signer to your account
+response = client.add_signer(
+    source_secret="YOUR_SECRET_KEY",
+    signer_public_key="SIGNER_PUBLIC_KEY",
+    weight=1
+)
 ```
 
 ## Development
